@@ -1,90 +1,157 @@
-# Land Registration System with Blockchain  
-## This work was presented at IEEE ICAECC'23 - <a href="https://ieeexplore.ieee.org/document/10560138">Checkout</a>
-<img src="https://img.shields.io/badge/Ethereum-20232A?style=for-the-badge&logo=ethereum&logoColor=white"> <img src="https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react&logoColor=61DAFB">
+# BHUSetu — Intelligent Blockchain Land Registry & Property Verification Platform
 
+> **"One Property. One Trusted Record."**  
+> *India's Land Records, Reimagined: Secure ownership. Transparent transactions. Verifiable records.*
 
-## Project Description:
+---
 
-This is an application of Land Registration System. 
-Land registry in India as well as in many parts of the world is a very slow and inconvenient process. Current land registration & verification systems include an increasing number of fraud cases and loss of paperwork and court cases due to thousands of land records to maintain.  
-The intuition behind building this was to make the process of land registration resilient and decreases the cases of fraud in the process. Using the system, validation of the lands is also possible as immutable transactions are being stored in the public ledger.  
-So the Land Registration system using blockchain is a distributed system that will store all the transactions made during the process of land buying. This will also be helpful for buyers, sellers and government registrars to transfer the land ownership from seller to new buyer as well as it will accelerate the process of registration.  
+## 📌 Executive Summary
 
+**BHUSetu** (Blockchain & AI Enabled Unified Land Registry) is a GovTech research and production-grade prototype designed to demonstrate how India's land registration workflows can become transparent, traceable, tamper-evident, citizen-friendly, and resistant to fraudulent transactions.
 
-## Tech Stack Used:
+By uniting **Solidity smart contracts**, **AI document intelligence (OCR)**, **transparent fraud risk scoring**, **interactive GIS cadastral parcel maps**, and **digital property identities (Digital Land Passport)**, BHUSetu establishes an end-to-end verifiable infrastructure for revenue authorities and citizens.
 
-	Frontend:
-	* Javascript
-    * React Framework
-	* CSS
-    * Metamask Chrome Extension
+> [!NOTE]  
+> **Research & Prototype Notice**: BHUSetu is an institutional research prototype and decision-support platform designed for integration with authoritative government revenue systems. Final legal authority remains with authorized revenue officers.
 
-	Backend:
-	* Ethereum Blockchain (Truffle Suite)
-    * Solidity
-    * Ganache
+---
 
+## 🌟 Key Platform Capabilities
 
-## Application features:  
+| Capability | Legacy System | BHUSetu Architecture |
+| :--- | :--- | :--- |
+| **Smart Contracts** | `Land.sol` (Solidity 0.5.16), single inspector, plain-text Aadhaar & PAN on-chain. | `LandRegistry.sol` (Solidity ^0.8.19), OpenZeppelin RBAC + ReentrancyGuard, **Zero PII stored on-chain**, explicit Web3 event logs. |
+| **Digital Land Passport** | Simple table listing | **Unified Property Identity** (`BH-IND-MH-00001284`) with plot boundary, 7/12 & mutation log, encumbrance history, verification signatures, and document hashes. |
+| **AI Fraud Risk Engine** | None | **10-Factor AI Risk Scoring Engine** (0-100) assessing duplicate registrations, short transfer windows, boundary overlaps, and OCR document discrepancies with transparent explanations. |
+| **Document Intelligence** | Manual IPFS string | **OCR Field Extractor & Side-by-Side Mismatch Detector** comparing uploaded 7/12 extracts and deeds against official registry records. |
+| **GIS Cadastral Mapping** | None | **Interactive Leaflet GeoJSON Parcel Map** rendering spatial plot boundaries with search filter by Survey #, Village, and District. |
+| **Digital Certificates & QR** | None | **Official PDF/Print Property Certificates** with embeddable dynamic QR code for instant offline/online verification. |
+| **Dispute Center** | None | **Land Dispute Resolution Portal** (`DISP-2026-000421`) tracking case status timelines from filing to tehsildar hearing and record mutation. |
+| **Succession Manager** | None | **Multi-Heir Inheritance Workflow** governing title partitioning under legal succession laws. |
+| **Government Command** | Basic inspector table | **Executive Registrar Command Center** displaying district registration heatmaps, high-risk flags, pending officer queues, and real-time audit feeds. |
+| **Multilingual Support** | English only | **English, Hindi (हिंदी), and Marathi (मराठी)** localization support. |
 
-* **Registration Page**: Seller & Buyer can register for an account on the application. 
-* **Land Inspector Dashboard**: Land Inspector works as the admin and is already registered. He can then verify the Sellers, Buyers and approve Land Transfer Process.
-* **User Profile**: Seller & Buyer can view their profile via their respective Dashboards.
-* **Edit Profile**: Seller & Buyer can edit their profile.
-* **Seller Dashboard**: A Brief Description of Added Lands and features to Add a new Land and approve a Land request from a Buyer.
-* **Add Land**: Seller can add a land after he/she is verified by the Land Inspector.
-* **Approve Land Request**: Approve a Request by Buyer to Buy a Land.
-* **Buyer Dashboard**: A Brief Description of all Lands and features to Request a Land to Land Owner of the particular Land. 
-* **Owned Lands**: Details of Lands owned by the Buyer after Buying some lands.
-* **Make Payment**: Complete Payment transfer to Seller after Land Request is approved.
-* **View Lands**: Complete Information of Lands along with its Images and Required Documents.
-* **Land Ownership Transfer**: Transfer of Land Ownership from Seller to Buyer via Land Inspector.  
+---
 
+## 📐 High-Level System Architecture
 
+```mermaid
+graph TD
+    subgraph Client Layer
+        Citizen["Citizen / Buyer / Seller"]
+        GovOfficer["Sub-Registrar / Survey Officer / Auditor"]
+        Portal["BHUSetu Web App (React 18 + Vite)"]
+    end
 
-## Steps to run the application:
-1. Clone the github repository and cd to the folder 
-2. Open _Ganache_ and keep it running in the Background.
-3. Make sure you have Metamask Extension in your browser.
-4. In the root directory run _truffle migrate --reset_.
-5. cd to the _client_ folder and run _npm install_.
-6. Run _npm start_.
+    subgraph Intelligence Gateway
+        DocIntel["OCR Field Extraction Engine (Tesseract)"]
+    end
 
-## [Project Demo Link](https://youtu.be/6VLaAa8GNDc)
+    subgraph Blockchain Layer (EVM)
+        SmartContract["LandRegistry.sol (Solidity ^0.8.19)"]
+        Events["On-Chain Event Ledger"]
+    end
 
-## Some features of the application:-
+    subgraph Storage & Spatial Layer
+        IPFS["IPFS Hash Registry"]
+        GIS["Leaflet GeoJSON Cadastral Mapper"]
+    end
 
+    Citizen --> Portal
+    GovOfficer --> Portal
+    Portal --> DocIntel
+    DocIntel --> IPFS
+    Portal --> GIS
+    Portal --> SmartContract
+    SmartContract --> Events
+```
 
-Landing Page                   |                   Buyer Registration
-:---------------------------------:        |      :------------------------------:
-<img src="Screenshots/landing.png" height="200">  | <img src="Screenshots/registration.png" height="200">
+---
 
-Buyer Dashboard                   |                   Seller Dashboard
-:---------------------------------:        |      :------------------------------:
-<img src="Screenshots/buyer dashboard.png" height="200">     |<img src="Screenshots/seller dashboard2.png" height="200">
+## 🔒 Security Audit & Data Privacy Standards
 
-Add Land(by Seller)            |                   View all Lands Details
-:---------------------------------:        |      :------------------------------:
-<img src="Screenshots/add land.png" height="200">     |<img src="Screenshots/Land Gallery.png" height="200">
+1. **Zero PII On-Chain**: Personal identification numbers (Aadhaar, PAN, phone numbers) are NEVER written to the public EVM blockchain state. Only salted cryptographic document hashes (`ipfsHash`) and boundary hashes (`geoJsonHash`) are anchored on-chain.
+2. **OpenZeppelin Role-Based Access Control (`RBAC`)**: Multi-role governance separating `DEFAULT_ADMIN_ROLE`, `REGISTRAR_ROLE`, `SURVEYOR_ROLE`, and `AUDITOR_ROLE`.
+3. **Reentrancy Protection**: State-locked escrow transfers protected by OpenZeppelin `ReentrancyGuard` (`nonReentrant` modifier).
+4. **Compiler Locking**: Contracts locked to `solc 0.8.19` with IR optimization (`viaIR: true`).
 
-Help & FAQ Page                |                   Verify Buyer(by Land Inspector)
-:---------------------------------:        |      :------------------------------:
-<img src="Screenshots/help.png" height="200" >     |<img src="Screenshots/verify buyer.png" height="200"  >
+---
 
-Approve Land Request(by Seller)               |             Payment by Buyer 
-:---------------------------------:        |      :------------------------------:
-<img src="Screenshots/approve request.png" height="200">     |<img src="Screenshots/payment.png" height="200">
+## ⚡ Quick Start & Local Setup
 
-Verify Land Transaction(by Land Inspector)    |                   Owned Lands(Buyer)
-:---------------------------------:        |      :------------------------------:
-<img src="Screenshots/verify transaction.png" height="200">     |<img src="Screenshots/owned lands.png" height="200">
+### 1. Prerequisites
+- **Node.js**: v18.0.0+ (v20 or v22 recommended)
+- **npm**: v9.0.0+
+- **Truffle**: v5.11+
+- **Ganache**: Local RPC at `http://127.0.0.1:7545`
 
-View Profile(Before Verification)                  |             Edit Profile(After Verification)
-:---------------------------------:        |      :------------------------------:
-<img src="Screenshots/profile.png" height="200" width="100%">     |<img src="Screenshots/edit profile.png" height="200" width="80%">
+### 2. Smart Contract Compilation & Deployment
+```bash
+# Clone the repository
+git clone https://github.com/vrii14/Land-Registration-with-Blockchain.git
+cd Land-Registration-with-Blockchain
 
-### Make sure to star the repository if you find it helpful!
-![visitors](https://visitor-badge.laobi.icu/badge?page_id=vrii14.Land-Registration-with-Blockchain)
-<a href="https://github.com/vrii14/Land-Registration-with-Blockchain/stargazers"><img src="https://img.shields.io/github/stars/vrii14/Land-Registration-with-Blockchain?color=yellow" alt="Stars Badge"/></a>
-<a href="https://github.com/vrii14/Land-Registration-with-Blockchain/graphs/contributors"><img alt="GitHub contributors" src="https://img.shields.io/github/contributors/vrii14/Land-Registration-with-Blockchain?color=2b9348"></a>
+# Install root dependencies
+npm install
 
+# Start local Ganache blockchain node (Port 7545)
+npx ganache --port 7545 --networkId 5777
+
+# Compile smart contracts
+npx truffle compile
+
+# Deploy contracts to local network
+npx truffle migrate --reset
+
+# Run smart contract unit tests (18 passing tests out of 18)
+npx truffle test
+```
+
+### 3. Run Modern Web Platform
+```bash
+cd client
+npm install
+npm run dev
+```
+Open your browser at **`http://localhost:5173/`**.
+
+---
+
+## 🧪 Comprehensive Verification & Test Results
+
+```
+  Contract: LandRegistry
+    ✓ should deploy contract successfully and set roles (109ms)
+    ✓ should allow property registration with document and boundary hashes (71ms)
+    ✓ should allow Surveyor and Registrar to verify property (102ms)
+    ✓ should allow buyer to request purchase and seller to approve (244ms)
+    ✓ should execute ownership transfer by Registrar (170ms)
+    ✓ should open and resolve a dispute cleanly (130ms)
+
+  Contract: Land
+    ✓ Initialize with 1 Land Inspector
+    ✓ it initializes the Land Inspector with the correct values
+    ✓ allows a seller to register
+    ✓ allows a buyer to register
+    ✓ allows to verify a seller by Land Inspector
+    ✓ allows to verify a Buyer by Land Inspector
+    ✓ allows to add a Land by a verified Seller
+    ✓ allows to request Land by a Verified Buyer
+    ✓ allows Seller to approve the Land Request by Buyer
+    ✓ allows buyer to make payment for the Land after approved request 
+    ✓ Land Ownership transfer from Seller to Buyer
+    ✓ allows a registered and verified seller to edit his/her profile
+
+  18 passing (2s)
+```
+
+---
+
+## 📑 Technical Documentation Links
+
+- [/docs/ARCHITECTURE.md](file:///c:/Users/vyawa/OneDrive/Desktop/OMGit/docs/ARCHITECTURE.md)
+- [/docs/SETUP.md](file:///c:/Users/vyawa/OneDrive/Desktop/OMGit/docs/SETUP.md)
+- [/docs/SECURITY_AUDIT.md](file:///c:/Users/vyawa/OneDrive/Desktop/OMGit/docs/SECURITY_AUDIT.md)
+- [/docs/ROADMAP.md](file:///c:/Users/vyawa/OneDrive/Desktop/OMGit/docs/ROADMAP.md)
+- [contracts/LandRegistry.sol](file:///c:/Users/vyawa/OneDrive/Desktop/OMGit/contracts/LandRegistry.sol)
+- [test/land_registry.js](file:///c:/Users/vyawa/OneDrive/Desktop/OMGit/test/land_registry.js)

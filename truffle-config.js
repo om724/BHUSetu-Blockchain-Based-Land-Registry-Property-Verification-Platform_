@@ -86,12 +86,13 @@ module.exports = {
   // Configure your compilers
   compilers: {
     solc: {
+      version: "0.8.19",
       settings: {
+        viaIR: true,
         optimizer: {
-          enabled: true, // Default: false
-          runs: 1000     // Default: 200
-        },
-        evmVersion: "homestead"  // Default: "byzantium"
+          enabled: true,
+          runs: 200
+        }
       }
     }
   }

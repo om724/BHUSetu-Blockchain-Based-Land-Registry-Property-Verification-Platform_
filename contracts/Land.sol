@@ -1,5 +1,5 @@
-pragma solidity >= 0.5.2;
-pragma experimental ABIEncoderV2;
+// SPDX-License-Identifier: MIT
+pragma solidity ^0.8.19;
 contract Land {
     struct Landreg {
         uint id;
@@ -87,7 +87,7 @@ contract Land {
     event Verified(address _id);
     event Rejected(address _id);
 
-    constructor() public{
+    constructor() {
         Land_Inspector = msg.sender ;
         addLandInspector("Inspector 1", 45, "Tehsil Manager");
     }

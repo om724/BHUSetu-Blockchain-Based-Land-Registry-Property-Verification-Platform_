@@ -1,0 +1,30 @@
+{
+  "name": "omgit",
+  "version": "1.0.0",
+  "description": "<img src=\"https://img.shields.io/badge/Ethereum-20232A?style=for-the-badge&logo=ethereum&logoColor=white\"> <img src=\"https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react&logoColor=61DAFB\">",
+  "main": "truffle-config.js",
+  "directories": {
+    "doc": "docs",
+    "test": "test"
+  },
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/vrii14/Land-Registration-with-Blockchain.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/vrii14/Land-Registration-with-Blockchain/issues"
+  },
+  "homepage": "https://github.com/vrii14/Land-Registration-with-Blockchain#readme",
+  "dependencies": {
+    "@openzeppelin/contracts": "^4.9.3"
+  },
+  "devDependencies": {
+    "truffle": "^5.11.5"
+  }
+}
